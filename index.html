@@ -1,0 +1,123 @@
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>3D Mega City with Pure Three.js</title>
+        <style>
+            body {
+                margin: 0;
+                overflow: hidden;
+                font-family: Arial, sans-serif;
+            }
+            #ui {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                z-index: 100;
+                background: rgba(255,255,255,0.7);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            button {
+                padding: 8px 12px;
+                margin-right: 10px;
+                background: #4CAF50;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            button:hover {
+                background: #45a049;
+            }
+            #stats {
+                margin-top: 10px;
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="ui">
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/libs/stats.min.js"></script>
+
+        <script>
+            // Инициализация сцены
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+            camera.position.set(30, 50, 70);
+
+            const controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.minDistance = 20;
+            controls.maxDistance = 200;
+            controls.minPolarAngle = Math.PI / 6;
+            controls.maxPolarAngle = Math.PI / 2;
+
+            const ambientLight = new THREE.AmbientLight(0x404040, 0.5);
+            scene.add(ambientLight);
+
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(20, 40, 20);
+            scene.add(directionalLight);
+
+            let isNight = false;
+            let buildingCount = 9;
+
+            // Земля (увеличена в 5 раз)
+            const groundSize = 500;
+            const groundGeometry = new THREE.PlaneGeometry(groundSize, groundSize);
+            const groundMaterial = new THREE.MeshStandardMaterial({
+                color: 0x2e8b57,
+                roughness: 0.8
+            });
+            const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+            ground.rotation.x = -Math.PI / 2;
+            scene.add(ground);
+
+            const createBuilding = (width, height, depth, x, z, color, type = 'normal') => {
+                const group = new THREE.Group();
+                group.position.set(x, height/2, z);
+                const buildingGeometry = new THREE.BoxGeometry(width, height, depth);
+                let material;
+               material = new THREE.MeshStandardMaterial({
+                        color: new THREE.Color(color),
+                        roughness: 0.7,
+                        metalness: 0.1
+                    });
+                const building = new THREE.Mesh(buildingGeometry, material);
+                group.add(building);
+                return group;
+            };
+            
+            const initialBuildings = [
+    { x: 180, z: 10, width: 19, height: 43, depth: 19, color: "#5F9EA0", type: 'normal' },
+    { x: 280, z: 60, width: 24, height: 70, depth: 24, color: "#8B00D5", type: 'normal' },
+    { x: 10, z: 30, width: 21, height: 52, depth: 21, color: "#00D0FF", type: 'normal' },
+    { x: -180, z: -30, width: 28, height: 68, depth: 21, color: "#4B0082", type: 'normal' },
+    { x: 210, z: 5, width: 20, height: 37, depth: 20, color: "#800000", type: 'normal' },
+    { x: 105, z: 15, width: 26, height: 52, depth: 26, color: "#D2691F", type: 'normal' },
+    { x: -95, z: 50, width: 22, height: 58, depth: 29, color: "#A0522E", type: 'normal' },
+    { x: -190, z: 75, width: 27, height: 48, depth: 27, color: "#FF4504", type: 'normal' },
+    { x: -30, z: 30, width: 42, height: 92, depth: 42, color: "#006400", type: 'normal' }
+];
+            initialBuildings.forEach(b => {
+                const building = createBuilding(b.width, b.height, b.depth, b.x, b.z, b.color, b.type);
+                scene.add(building);
+            });
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+                stats.update();
+            }
+            animate();
+            updateStats();
+        </script>
+    </body>
+    </html>
