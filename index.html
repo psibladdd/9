@@ -96,15 +96,11 @@
             };
             
             const initialBuildings = [
-    { x: 180, z: 10, width: 19, height: 43, depth: 19, color: "#5F9EA0", type: 'normal' },
-    { x: 280, z: 60, width: 24, height: 70, depth: 24, color: "#8B00D5", type: 'normal' },
-    { x: 10, z: 30, width: 21, height: 52, depth: 21, color: "#00D0FF", type: 'normal' },
-    { x: -180, z: -30, width: 28, height: 68, depth: 21, color: "#4B0082", type: 'normal' },
-    { x: 210, z: 5, width: 20, height: 37, depth: 20, color: "#800000", type: 'normal' },
-    { x: 105, z: 15, width: 26, height: 52, depth: 26, color: "#D2691F", type: 'normal' },
-    { x: -95, z: 50, width: 22, height: 58, depth: 29, color: "#A0522E", type: 'normal' },
-    { x: -190, z: 75, width: 27, height: 48, depth: 27, color: "#FF4504", type: 'normal' },
-    { x: -30, z: 30, width: 42, height: 92, depth: 42, color: "#006400", type: 'normal' }
+    { x: 160, z: -100, width: 28, height: 64, depth: 24, color: "#"+(Math.random()*0xFFFFFF<<0).toString(16).padStart(6,'0'), type: 'normal' },
+    { x: -110, z: 180, width: 16, height: 38, depth: 13, color: "#"+(Math.random()*0xFFFFFF<<0).toString(16).padStart(6,'0'), type: 'normal' },
+    { x: 30, z: -130, width: 22, height: 50, depth: 19, color: "#"+(Math.random()*0xFFFFFF<<0).toString(16).padStart(6,'0'), type: 'normal' },
+    { x: -200, z: 40, width: 13, height: 30, depth: 11, color: "#"+(Math.random()*0xFFFFFF<<0).toString(16).padStart(6,'0'), type: 'normal' },
+    { x: 190, z: -110, width: 25, height: 60, depth: 21, color: "#"+(Math.random()*0xFFFFFF<<0).toString(16).padStart(6,'0'), type: 'normal' }
 ];
             initialBuildings.forEach(b => {
                 const building = createBuilding(b.width, b.height, b.depth, b.x, b.z, b.color, b.type);
@@ -120,4 +116,5 @@
             updateStats();
         </script>
     </body>
+
     </html>
